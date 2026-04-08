@@ -1,0 +1,5 @@
+{
+  "name": "TanStack CMS",
+  "description": "A powerful, custom CMS built with TanStack Router, Query, and Firebase.",
+  "requestFramePermissions": []
+}

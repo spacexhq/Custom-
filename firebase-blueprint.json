@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the CMS",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email", "description": "User email" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "photoURL": { "type": "string", "description": "User avatar URL" },
+        "role": { "type": "string", "enum": ["admin", "editor"], "description": "User role" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "A blog post or article",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Post title" },
+        "slug": { "type": "string", "description": "URL-friendly slug" },
+        "content": { 
+          "type": "array", 
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "type": { "type": "string", "enum": ["text", "h1", "h2", "image"] },
+              "content": { "type": "string" }
+            }
+          },
+          "description": "JSON Array of Blocks" 
+        },
+        "authorId": { "type": "string", "description": "UID of the author" },
+        "authorName": { "type": "string", "description": "Name of the author" },
+        "status": { "type": "string", "enum": ["draft", "published"], "description": "Publication status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation time" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update time" }
+      },
+      "required": ["title", "slug", "content", "authorId", "status"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Global CMS settings",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string", "description": "Name of the site" },
+        "siteDescription": { "type": "string", "description": "Site description" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/posts/{postId}": {
+      "schema": "Post",
+      "description": "CMS posts"
+    },
+    "/settings/global": {
+      "schema": "Settings",
+      "description": "Global configuration"
+    }
+  }
+}
